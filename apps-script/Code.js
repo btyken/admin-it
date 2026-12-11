@@ -12,6 +12,7 @@ const SHEET = { req: 'Requests', set: 'Settings', mail: 'Email log' };
 const REQ_HEAD = ['Reference', 'Category', 'Subcategory', 'Status', 'Priority', 'Submitted', 'Date needed', 'Requester', 'Department', 'Email', 'Assigned to', 'Updated', 'Data (do not edit)'];
 const MAIL_HEAD = ['When', 'To', 'Subject', 'Message', 'Reference', 'Result'];
 const MAX_FILES = 8;
+const DEFAULT_SITE = 'https://btyken.github.io/admin-it/'; // used for email links until Settings has a site address
 
 /* ---------- web app entry ---------- */
 function doGet() { return json({ ok: true, name: 'Admin-It API' }); }
@@ -65,7 +66,7 @@ function auth(q) {
   return u;
 }
 function flushMail(D) {
-  const site = S.settings.siteUrl || '';
+  const site = S.settings.siteUrl || DEFAULT_SITE;
   MAILQ.splice(0).forEach((m) => {
     if (!m.to) return;
     const body = (m.body || '') + (site && m.ref ? '\n\nTrack this request: ' + site + '#/track/' + m.ref : '') + '\n\nAdmin-It! Office Administration Department, Spartan BTY Inc.';
@@ -226,7 +227,7 @@ const ACTIONS = {
       const c = CAT_ORDER[i];
       if (!n.cats || !n.cats[c] || !n.cats[c].subs.length || !n.sla || !n.sla[c] || !n.routes || !n.routes[c]) fail('Settings for ' + c + ' are incomplete.');
     }
-    n.siteUrl = S.settings.siteUrl || '';
+    n.siteUrl = str(n.siteUrl, 300).replace(/#.*$/, '');
     D.saveSettings(n);
     return { settings: n };
   },
