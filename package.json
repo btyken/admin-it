@@ -1,0 +1,12 @@
+{
+  "name": "admin-it",
+  "private": true,
+  "description": "Admin-It! Centralized Admin Help Desk, Spartan BTY Inc.",
+  "scripts": {
+    "dev": "python3 -m http.server 4850 --bind 127.0.0.1",
+    "mock-api": "node tools/mock-api.mjs 4851",
+    "script:sync": "cp js/data.js apps-script/Data.js && cp js/core.js apps-script/Core.js",
+    "script:push": "npm run script:sync && npx -y @google/clasp push -f",
+    "script:deploy": "npx -y @google/clasp deploy --description"
+  }
+}
